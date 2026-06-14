@@ -138,6 +138,7 @@ var excludedTypes = map[string]string{
 	"LogEntry":                        "data type, no public methods",
 	"LogSource":                       "string enum, no public methods",
 	"VolumeListItem":                  "data type, no public methods",
+	"VolumeInfo":                      "data type, no public methods",
 	"FileEntry":                       "data type, no public methods",
 	"FileEntryType":                   "int enum, no public methods",
 	"VolumeFsVersion":                 "proto enum alias, no SDK methods to check",

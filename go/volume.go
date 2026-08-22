@@ -387,6 +387,8 @@ func (v *Volume) Rename(ctx context.Context, newName string, params *VolumeRenam
 }
 
 // Commit persists any changes made to a mounted Volume so they are visible to other containers.
+// It can only be called from inside a container where the Volume is mounted; calling it from a
+// plain client returns a FailedPrecondition error.
 func (v *Volume) Commit(ctx context.Context, params *VolumeCommitParams) error {
 	_, err := v.client.cpClient.VolumeCommit(ctx, pb.VolumeCommitRequest_builder{
 		VolumeId: v.VolumeID,
@@ -395,7 +397,8 @@ func (v *Volume) Commit(ctx context.Context, params *VolumeCommitParams) error {
 }
 
 // Reload makes the latest committed state of the Volume available in the running container.
-// Reloading will fail if there are open files for the Volume.
+// Reloading will fail if there are open files for the Volume. Like Commit, it can only be
+// called from inside a container where the Volume is mounted.
 func (v *Volume) Reload(ctx context.Context, params *VolumeReloadParams) error {
 	_, err := v.client.cpClient.VolumeReload(ctx, pb.VolumeReloadRequest_builder{
 		VolumeId: v.VolumeID,

@@ -40,6 +40,7 @@ var skipMethods = map[string]string{
 	// Lifecycle / cleanup signals; configuration-free by design.
 	"Volume.CloseEphemeral": "lifecycle signal, no config needed",
 	"Queue.CloseEphemeral":  "lifecycle signal, no config needed",
+	"Dict.CloseEphemeral":   "lifecycle signal, no config needed",
 	"Sandbox.Detach":        "disconnects from sandbox, no config needed",
 
 	// Tunnel accessors: return structured data derived from the Tunnel's fields.
@@ -80,6 +81,7 @@ var typeRegistry = []typeEntry{
 	{name: "AppService", typ: reflect.TypeOf((*AppService)(nil)).Elem(), isInterface: true},
 	{name: "CloudBucketMountService", typ: reflect.TypeOf((*CloudBucketMountService)(nil)).Elem(), isInterface: true},
 	{name: "ClsService", typ: reflect.TypeOf((*ClsService)(nil)).Elem(), isInterface: true},
+	{name: "DictService", typ: reflect.TypeOf((*DictService)(nil)).Elem(), isInterface: true},
 	{name: "FunctionService", typ: reflect.TypeOf((*FunctionService)(nil)).Elem(), isInterface: true},
 	{name: "FunctionCallService", typ: reflect.TypeOf((*FunctionCallService)(nil)).Elem(), isInterface: true},
 	{name: "ImageService", typ: reflect.TypeOf((*ImageService)(nil)).Elem(), isInterface: true},
@@ -94,6 +96,7 @@ var typeRegistry = []typeEntry{
 	// Object types returned by service methods (pointer receivers).
 	{name: "Cls", typ: reflect.TypeOf((*Cls)(nil)), isInterface: false},
 	{name: "ClsInstance", typ: reflect.TypeOf((*ClsInstance)(nil)), isInterface: false},
+	{name: "Dict", typ: reflect.TypeOf((*Dict)(nil)), isInterface: false},
 	{name: "ContainerProcess", typ: reflect.TypeOf((*ContainerProcess)(nil)), isInterface: false},
 	{name: "Function", typ: reflect.TypeOf((*Function)(nil)), isInterface: false},
 	{name: "FunctionCall", typ: reflect.TypeOf((*FunctionCall)(nil)), isInterface: false},
@@ -118,6 +121,7 @@ var excludedTypes = map[string]string{
 	"App":                             "data type, no public methods",
 	"Client":                          "main client; Close and Version are intentionally parameter-free",
 	"CloudBucketMount":                "data type, no public methods",
+	"DictItem":                        "data type, no public methods",
 	"FunctionStats":                   "data type",
 	"FunctionAutoscalerSettings":      "data type, no public methods",
 	"Profile":                         "data type, no public methods",
@@ -137,6 +141,11 @@ var excludedTypes = map[string]string{
 	"VolumeMountOptionsParams":        "configuration value type",
 	"LogEntry":                        "data type, no public methods",
 	"LogSource":                       "string enum, no public methods",
+	"VolumeListItem":                  "data type, no public methods",
+	"VolumeInfo":                      "data type, no public methods",
+	"FileEntry":                       "data type, no public methods",
+	"FileEntryType":                   "int enum, no public methods",
+	"VolumeFsVersion":                 "proto enum alias, no SDK methods to check",
 }
 
 // isParamsType reports whether t is a pointer to a struct whose name ends with "Params".
